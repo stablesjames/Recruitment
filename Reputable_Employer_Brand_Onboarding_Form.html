@@ -449,6 +449,8 @@
             <div class="progress-step active"></div>
         </div>
 
+    <form id="onboarding-form" novalidate>
+
         <!-- ═══════════════════════════════ -->
         <!-- 1. COMPANY BASICS               -->
         <!-- ═══════════════════════════════ -->
@@ -461,11 +463,11 @@
                 <div class="field-row">
                     <div>
                         <label>Company name <span class="required">*</span></label>
-                        <input type="text" placeholder="e.g. Siemens Energy">
+                        <input type="text" name="company_name" placeholder="e.g. Siemens Energy" required>
                     </div>
                     <div>
                         <label>Parent company <span class="hint">(if applicable)</span></label>
-                        <input type="text" placeholder="e.g. Siemens AG">
+                        <input type="text" name="parent_company" placeholder="e.g. Siemens AG">
                     </div>
                 </div>
             </div>
@@ -474,15 +476,15 @@
                 <div class="field-row-3">
                     <div>
                         <label>Industry / Sector <span class="required">*</span></label>
-                        <input type="text" placeholder="e.g. Energy technology">
+                        <input type="text" name="industry" placeholder="e.g. Energy technology" required>
                     </div>
                     <div>
                         <label>Approx. employee count <span class="required">*</span></label>
-                        <input type="text" placeholder="e.g. 100,000">
+                        <input type="text" name="employee_count" placeholder="e.g. 100,000" required>
                     </div>
                     <div>
                         <label>HQ location</label>
-                        <input type="text" placeholder="e.g. Munich, Germany">
+                        <input type="text" name="hq_location" placeholder="e.g. Munich, Germany">
                     </div>
                 </div>
             </div>
@@ -491,11 +493,11 @@
                 <div class="field-row">
                     <div>
                         <label>Key hiring regions <span class="hint">(where you recruit most)</span></label>
-                        <input type="text" placeholder="e.g. UK, Germany, US, India">
+                        <input type="text" name="hiring_regions" placeholder="e.g. UK, Germany, US, India">
                     </div>
                     <div>
                         <label>Careers site URL</label>
-                        <input type="url" placeholder="e.g. https://siemens-energy.com/careers">
+                        <input type="url" name="careers_url" placeholder="e.g. https://siemens-energy.com/careers">
                     </div>
                 </div>
             </div>
@@ -504,7 +506,7 @@
                 <label>Subsidiaries or divisions candidates might confuse with the main brand
                     <span class="hint">AI platforms often conflate parent and sub-brands. List any that could cause confusion.</span>
                 </label>
-                <textarea placeholder="e.g. Siemens Gamesa (wind energy subsidiary) — often confused with Siemens Energy in AI responses. Business headlines about Gamesa may bleed into our employer brand narrative."></textarea>
+                <textarea name="subsidiaries" placeholder="e.g. Siemens Gamesa (wind energy subsidiary) — often confused with Siemens Energy in AI responses. Business headlines about Gamesa may bleed into our employer brand narrative."></textarea>
             </div>
         </div>
 
@@ -524,14 +526,14 @@
                 <label>EVP statement or tagline <span class="required">*</span>
                     <span class="hint">Your core employer brand message — the one-liner version.</span>
                 </label>
-                <input type="text" placeholder='e.g. "We make real what matters" / "Let's make tomorrow different today"'>
+                <input type="text" name="evp_statement" placeholder='e.g. "We make real what matters" / "Let's make tomorrow different today"' required>
             </div>
 
             <div class="field-group">
                 <label>Key EVP pillars <span class="required">*</span>
                     <span class="hint">The 3–6 things you want candidates to associate with working at your company.</span>
                 </label>
-                <textarea rows="4" placeholder="e.g.
+                <textarea name="evp_pillars" rows="4" required placeholder="e.g.
 1. Purpose-driven work — helping decarbonise the world's energy systems
 2. Ownership culture — flat hierarchies, autonomy, and real responsibility early on
 3. Global mobility — 90+ countries, international project opportunities
@@ -544,12 +546,12 @@
                 <label>What do you NOT want AI to say about you?
                     <span class="hint">Outdated narratives, misconceptions, or competitor comparisons you want to track and counter.</span>
                 </label>
-                <textarea rows="3" placeholder='e.g. "Traditional / old-fashioned engineering company", "Unstable due to Gamesa restructuring", "Pay doesn't match big tech for software roles"'></textarea>
+                <textarea name="evp_messaging_gaps" rows="3" placeholder='e.g. "Traditional / old-fashioned engineering company", "Unstable due to Gamesa restructuring", "Pay doesn't match big tech for software roles"'></textarea>
             </div>
 
             <div class="field-group">
                 <label>Link to EVP or employer brand guidelines <span class="hint">(if available)</span></label>
-                <input type="url" placeholder="e.g. https://drive.google.com/...">
+                <input type="url" name="evp_guidelines_url" placeholder="e.g. https://drive.google.com/...">
             </div>
         </div>
 
@@ -565,51 +567,51 @@
                 <strong>Tip:</strong> These aren't always your business competitors. A wind energy company might lose software engineers to Spotify, not Vestas. Think about who your candidates are choosing between, not who you compete with commercially.
             </div>
 
-            <div class="repeater">
+            <div class="repeater" data-repeater="competitors" data-cols="cols-3">
                 <div class="repeater-row cols-3">
                     <div>
                         <label>Company name <span class="required">*</span></label>
-                        <input type="text" placeholder="e.g. GE Vernova">
+                        <input type="text" name="competitor_name" placeholder="e.g. GE Vernova">
                     </div>
                     <div>
                         <label>Why they're a talent competitor</label>
-                        <input type="text" placeholder="e.g. Direct competitor for turbine engineers">
+                        <input type="text" name="competitor_reason" placeholder="e.g. Direct competitor for turbine engineers">
                     </div>
-                    <button class="btn-remove" title="Remove">×</button>
-                </div>
-                <div class="repeater-row cols-3">
-                    <div>
-                        <label>Company name <span class="required">*</span></label>
-                        <input type="text" placeholder="e.g. Schneider Electric">
-                    </div>
-                    <div>
-                        <label>Why they're a talent competitor</label>
-                        <input type="text" placeholder="e.g. Compete for digital / IoT engineering talent">
-                    </div>
-                    <button class="btn-remove" title="Remove">×</button>
+                    <button type="button" class="btn-remove" title="Remove">×</button>
                 </div>
                 <div class="repeater-row cols-3">
                     <div>
                         <label>Company name <span class="required">*</span></label>
-                        <input type="text" placeholder="e.g. Vestas">
+                        <input type="text" name="competitor_name" placeholder="e.g. Schneider Electric">
                     </div>
                     <div>
                         <label>Why they're a talent competitor</label>
-                        <input type="text" placeholder="e.g. Renewables talent overlap, similar mission">
+                        <input type="text" name="competitor_reason" placeholder="e.g. Compete for digital / IoT engineering talent">
                     </div>
-                    <button class="btn-remove" title="Remove">×</button>
+                    <button type="button" class="btn-remove" title="Remove">×</button>
                 </div>
                 <div class="repeater-row cols-3">
-                    <div><input type="text" placeholder="e.g. ABB"></div>
-                    <div><input type="text" placeholder="e.g. Grid tech and automation roles"></div>
-                    <button class="btn-remove" title="Remove">×</button>
+                    <div>
+                        <label>Company name <span class="required">*</span></label>
+                        <input type="text" name="competitor_name" placeholder="e.g. Vestas">
+                    </div>
+                    <div>
+                        <label>Why they're a talent competitor</label>
+                        <input type="text" name="competitor_reason" placeholder="e.g. Renewables talent overlap, similar mission">
+                    </div>
+                    <button type="button" class="btn-remove" title="Remove">×</button>
                 </div>
                 <div class="repeater-row cols-3">
-                    <div><input type="text" placeholder="e.g. Spotify"></div>
-                    <div><input type="text" placeholder="e.g. Compete for software engineers in Stockholm"></div>
-                    <button class="btn-remove" title="Remove">×</button>
+                    <div><input type="text" name="competitor_name" placeholder="e.g. ABB"></div>
+                    <div><input type="text" name="competitor_reason" placeholder="e.g. Grid tech and automation roles"></div>
+                    <button type="button" class="btn-remove" title="Remove">×</button>
                 </div>
-                <button class="btn-add">+ Add competitor</button>
+                <div class="repeater-row cols-3">
+                    <div><input type="text" name="competitor_name" placeholder="e.g. Spotify"></div>
+                    <div><input type="text" name="competitor_reason" placeholder="e.g. Compete for software engineers in Stockholm"></div>
+                    <button type="button" class="btn-remove" title="Remove">×</button>
+                </div>
+                <button type="button" class="btn-add" data-template="competitor">+ Add competitor</button>
             </div>
         </div>
 
@@ -621,87 +623,87 @@
             <h2 class="section-title">Talent Segments</h2>
             <p class="section-desc">The role families or candidate groups you want to track. We'll run separate query sets for each segment so you can see where your employer brand is strong or weak by audience.</p>
 
-            <div class="repeater">
+            <div class="repeater" data-repeater="segments" data-cols="cols-4">
                 <div class="repeater-row cols-4">
                     <div>
                         <label>Segment name <span class="required">*</span></label>
-                        <input type="text" placeholder="e.g. Engineering">
+                        <input type="text" name="segment_name" placeholder="e.g. Engineering">
                     </div>
                     <div>
                         <label>Example roles</label>
-                        <input type="text" placeholder="e.g. Mechanical, Electrical, Turbine Design">
+                        <input type="text" name="segment_roles" placeholder="e.g. Mechanical, Electrical, Turbine Design">
                     </div>
                     <div>
                         <label>Priority</label>
-                        <select>
+                        <select name="segment_priority">
                             <option>High</option>
                             <option>Medium</option>
                             <option>Low</option>
                         </select>
                     </div>
-                    <button class="btn-remove" title="Remove">×</button>
+                    <button type="button" class="btn-remove" title="Remove">×</button>
                 </div>
                 <div class="repeater-row cols-4">
-                    <div><input type="text" placeholder="e.g. Software & Digital"></div>
-                    <div><input type="text" placeholder="e.g. Full-stack, Data Science, IoT"></div>
+                    <div><input type="text" name="segment_name" placeholder="e.g. Software & Digital"></div>
+                    <div><input type="text" name="segment_roles" placeholder="e.g. Full-stack, Data Science, IoT"></div>
                     <div>
-                        <select>
+                        <select name="segment_priority">
                             <option>High</option>
                             <option selected>Medium</option>
                             <option>Low</option>
                         </select>
                     </div>
-                    <button class="btn-remove" title="Remove">×</button>
+                    <button type="button" class="btn-remove" title="Remove">×</button>
                 </div>
                 <div class="repeater-row cols-4">
-                    <div><input type="text" placeholder="e.g. Skilled Trades"></div>
-                    <div><input type="text" placeholder="e.g. Machinists, Welders, Technicians"></div>
+                    <div><input type="text" name="segment_name" placeholder="e.g. Skilled Trades"></div>
+                    <div><input type="text" name="segment_roles" placeholder="e.g. Machinists, Welders, Technicians"></div>
                     <div>
-                        <select>
+                        <select name="segment_priority">
                             <option>High</option>
                             <option selected>Medium</option>
                             <option>Low</option>
                         </select>
                     </div>
-                    <button class="btn-remove" title="Remove">×</button>
+                    <button type="button" class="btn-remove" title="Remove">×</button>
                 </div>
                 <div class="repeater-row cols-4">
-                    <div><input type="text" placeholder="e.g. Graduates & Early Careers"></div>
-                    <div><input type="text" placeholder="e.g. Graduate schemes, interns, apprentices"></div>
+                    <div><input type="text" name="segment_name" placeholder="e.g. Graduates & Early Careers"></div>
+                    <div><input type="text" name="segment_roles" placeholder="e.g. Graduate schemes, interns, apprentices"></div>
                     <div>
-                        <select>
+                        <select name="segment_priority">
                             <option>High</option>
                             <option selected>Medium</option>
                             <option>Low</option>
                         </select>
                     </div>
-                    <button class="btn-remove" title="Remove">×</button>
+                    <button type="button" class="btn-remove" title="Remove">×</button>
                 </div>
                 <div class="repeater-row cols-4">
-                    <div><input type="text" placeholder="e.g. Project Management"></div>
-                    <div><input type="text" placeholder="e.g. PM, Programme Director"></div>
+                    <div><input type="text" name="segment_name" placeholder="e.g. Project Management"></div>
+                    <div><input type="text" name="segment_roles" placeholder="e.g. PM, Programme Director"></div>
                     <div>
-                        <select>
+                        <select name="segment_priority">
                             <option>High</option>
                             <option>Medium</option>
                             <option selected>Low</option>
                         </select>
                     </div>
-                    <button class="btn-remove" title="Remove">×</button>
+                    <button type="button" class="btn-remove" title="Remove">×</button>
                 </div>
                 <div class="repeater-row cols-4">
-                    <div><input type="text" placeholder="e.g. Sustainability / ESG"></div>
-                    <div><input type="text" placeholder="e.g. ESG Analyst, Sustainability Lead"></div>
+                    <div><input type="text" name="segment_name" placeholder="e.g. Sustainability / ESG"></div>
+                    <div><input type="text" name="segment_roles" placeholder="e.g. ESG Analyst, Sustainability Lead"></div>
                     <div>
-                        <select>
+                        <select name="segment_priority">
                             <option>High</option>
                             <option selected>Medium</option>
                             <option>Low</option>
                         </select>
                     </div>
-                    <button class="btn-remove" title="Remove">×</button>
+                    <button type="button" class="btn-remove" title="Remove">×</button>
                 </div>
-                <button class="btn-add">+ Add segment</button>
+                <button type="button" class="btn-add" data-template="segment">+ Add segment</button>
             </div>
         </div>
 
@@ -721,15 +723,15 @@
                 <label>Do you have access to Google Search Console for your careers site?</label>
                 <div style="display: flex; gap: 12px; margin-top: 6px;">
                     <div class="check-item" style="flex: 0 0 auto;">
-                        <input type="radio" name="gsc-access" id="gsc-yes">
+                        <input type="radio" name="gsc_access" id="gsc-yes" value="yes">
                         <label for="gsc-yes">Yes</label>
                     </div>
                     <div class="check-item" style="flex: 0 0 auto;">
-                        <input type="radio" name="gsc-access" id="gsc-no">
+                        <input type="radio" name="gsc_access" id="gsc-no" value="no">
                         <label for="gsc-no">No</label>
                     </div>
                     <div class="check-item" style="flex: 0 0 auto;">
-                        <input type="radio" name="gsc-access" id="gsc-unsure">
+                        <input type="radio" name="gsc_access" id="gsc-unsure" value="unsure">
                         <label for="gsc-unsure">Not sure — need to check</label>
                     </div>
                 </div>
@@ -739,7 +741,7 @@
                 <label>Upload or paste top careers-related search queries
                     <span class="hint">Export the last 3–6 months of queries filtered to your careers pages. We need: query, clicks, impressions, CTR, and average position. A CSV export is ideal.</span>
                 </label>
-                <textarea rows="6" placeholder="Paste your top queries here, or describe where you'll share the CSV export. Example format:
+                <textarea name="gsc_queries" rows="6" placeholder="Paste your top queries here, or describe where you'll share the CSV export. Example format:
 
 siemens energy careers, 4200 clicks, 89000 impressions, 4.7% CTR, pos 3.2
 siemens energy graduate scheme, 1800 clicks, 31000 impressions, 5.8% CTR, pos 2.8
@@ -750,14 +752,14 @@ siemens energy vs ge vernova careers, 140 clicks, 6200 impressions, 2.3% CTR, po
 
             <div class="field-group">
                 <label>File upload link <span class="hint">(Google Drive, Dropbox, or email attachment)</span></label>
-                <input type="url" placeholder="e.g. https://drive.google.com/... or we'll send you a secure upload link">
+                <input type="url" name="gsc_file_url" placeholder="e.g. https://drive.google.com/... or we'll send you a secure upload link">
             </div>
 
             <div class="field-group">
                 <label>Additional keyword sources
                     <span class="hint">If you have data from other tools (SEMrush, Ahrefs, Google Ads) or internal search data from your careers site, share it here.</span>
                 </label>
-                <textarea rows="3" placeholder="e.g. We also have SEMrush keyword data for our careers pages, and internal site search data from our ATS showing what candidates search for on our jobs portal."></textarea>
+                <textarea name="additional_keyword_sources" rows="3" placeholder="e.g. We also have SEMrush keyword data for our careers pages, and internal site search data from our ATS showing what candidates search for on our jobs portal."></textarea>
             </div>
         </div>
 
@@ -775,81 +777,81 @@ siemens energy vs ge vernova careers, 140 clicks, 6200 impressions, 2.3% CTR, po
 
             <div class="field-group">
                 <label>Seed queries — general employer <span class="hint">Broad "best employer" questions candidates ask in your industry. Add 3–5 to get started.</span></label>
-                <div class="repeater">
+                <div class="repeater" data-repeater="queries_general" data-cols="cols-2">
                     <div class="repeater-row cols-2">
-                        <div><input type="text" value="What are the best energy companies to work for in Europe?"></div>
-                        <button class="btn-remove" title="Remove">×</button>
+                        <div><input type="text" name="query_general" value="What are the best energy companies to work for in Europe?"></div>
+                        <button type="button" class="btn-remove" title="Remove">×</button>
                     </div>
                     <div class="repeater-row cols-2">
-                        <div><input type="text" value="Best companies working on the energy transition"></div>
-                        <button class="btn-remove" title="Remove">×</button>
+                        <div><input type="text" name="query_general" value="Best companies working on the energy transition"></div>
+                        <button type="button" class="btn-remove" title="Remove">×</button>
                     </div>
                     <div class="repeater-row cols-2">
-                        <div><input type="text" value="Top employers for renewable energy careers"></div>
-                        <button class="btn-remove" title="Remove">×</button>
+                        <div><input type="text" name="query_general" value="Top employers for renewable energy careers"></div>
+                        <button type="button" class="btn-remove" title="Remove">×</button>
                     </div>
-                    <button class="btn-add">+ Add query</button>
+                    <button type="button" class="btn-add" data-template="query_general">+ Add query</button>
                 </div>
             </div>
 
             <div class="field-group">
                 <label>Seed queries — role-specific <span class="hint">Queries targeting specific talent segments. Add 2–3 examples per segment.</span></label>
-                <div class="repeater">
+                <div class="repeater" data-repeater="queries_role" data-cols="cols-2">
                     <div class="repeater-row cols-2">
-                        <div><input type="text" value="Best companies for mechanical engineers in the energy sector"></div>
-                        <button class="btn-remove" title="Remove">×</button>
+                        <div><input type="text" name="query_role" value="Best companies for mechanical engineers in the energy sector"></div>
+                        <button type="button" class="btn-remove" title="Remove">×</button>
                     </div>
                     <div class="repeater-row cols-2">
-                        <div><input type="text" value="What's it like working as a software developer at an energy company?"></div>
-                        <button class="btn-remove" title="Remove">×</button>
+                        <div><input type="text" name="query_role" value="What's it like working as a software developer at an energy company?"></div>
+                        <button type="button" class="btn-remove" title="Remove">×</button>
                     </div>
                     <div class="repeater-row cols-2">
-                        <div><input type="text" value="Graduate engineering schemes at energy companies UK"></div>
-                        <button class="btn-remove" title="Remove">×</button>
+                        <div><input type="text" name="query_role" value="Graduate engineering schemes at energy companies UK"></div>
+                        <button type="button" class="btn-remove" title="Remove">×</button>
                     </div>
                     <div class="repeater-row cols-2">
-                        <div><input type="text" value="Best paying skilled trade jobs in energy manufacturing"></div>
-                        <button class="btn-remove" title="Remove">×</button>
+                        <div><input type="text" name="query_role" value="Best paying skilled trade jobs in energy manufacturing"></div>
+                        <button type="button" class="btn-remove" title="Remove">×</button>
                     </div>
-                    <button class="btn-add">+ Add query</button>
+                    <button type="button" class="btn-add" data-template="query_role">+ Add query</button>
                 </div>
             </div>
 
             <div class="field-group">
                 <label>Seed queries — direct brand <span class="hint">Questions where candidates ask about your company by name. Use [Company] as a placeholder.</span></label>
-                <div class="repeater">
+                <div class="repeater" data-repeater="queries_brand" data-cols="cols-2">
                     <div class="repeater-row cols-2">
-                        <div><input type="text" value="What's it like working at [Company]?"></div>
-                        <button class="btn-remove" title="Remove">×</button>
+                        <div><input type="text" name="query_brand" value="What's it like working at [Company]?"></div>
+                        <button type="button" class="btn-remove" title="Remove">×</button>
                     </div>
                     <div class="repeater-row cols-2">
-                        <div><input type="text" value="Is [Company] a good place to work?"></div>
-                        <button class="btn-remove" title="Remove">×</button>
+                        <div><input type="text" name="query_brand" value="Is [Company] a good place to work?"></div>
+                        <button type="button" class="btn-remove" title="Remove">×</button>
                     </div>
                     <div class="repeater-row cols-2">
-                        <div><input type="text" value="[Company] vs [Competitor] — which is better to work for?"></div>
-                        <button class="btn-remove" title="Remove">×</button>
+                        <div><input type="text" name="query_brand" value="[Company] vs [Competitor] — which is better to work for?"></div>
+                        <button type="button" class="btn-remove" title="Remove">×</button>
                     </div>
-                    <button class="btn-add">+ Add query</button>
+                    <button type="button" class="btn-add" data-template="query_brand">+ Add query</button>
                 </div>
             </div>
 
             <div class="field-group">
                 <label>Seed queries — employment attributes <span class="hint">Questions about specific things candidates care about — pay, culture, flexibility etc.</span></label>
-                <div class="repeater">
+                <div class="repeater" data-repeater="queries_attributes" data-cols="cols-2">
                     <div class="repeater-row cols-2">
-                        <div><input type="text" value="Which energy companies have the best work-life balance?"></div>
-                        <button class="btn-remove" title="Remove">×</button>
+                        <div><input type="text" name="query_attribute" value="Which energy companies have the best work-life balance?"></div>
+                        <button type="button" class="btn-remove" title="Remove">×</button>
                     </div>
                     <div class="repeater-row cols-2">
-                        <div><input type="text" value="Highest paying engineering companies in renewables"></div>
-                        <button class="btn-remove" title="Remove">×</button>
+                        <div><input type="text" name="query_attribute" value="Highest paying engineering companies in renewables"></div>
+                        <button type="button" class="btn-remove" title="Remove">×</button>
                     </div>
                     <div class="repeater-row cols-2">
-                        <div><input type="text" value="Most innovative energy companies to build a career at"></div>
-                        <button class="btn-remove" title="Remove">×</button>
+                        <div><input type="text" name="query_attribute" value="Most innovative energy companies to build a career at"></div>
+                        <button type="button" class="btn-remove" title="Remove">×</button>
                     </div>
-                    <button class="btn-add">+ Add query</button>
+                    <button type="button" class="btn-add" data-template="query_attribute">+ Add query</button>
                 </div>
             </div>
         </div>
@@ -867,11 +869,11 @@ siemens energy vs ge vernova careers, 140 clicks, 6200 impressions, 2.3% CTR, po
                 <div class="field-row">
                     <div>
                         <label>Careers site</label>
-                        <input type="url" placeholder="https://...">
+                        <input type="url" name="channel_careers_site" placeholder="https://...">
                     </div>
                     <div>
                         <label>LinkedIn company page</label>
-                        <input type="url" placeholder="https://linkedin.com/company/...">
+                        <input type="url" name="channel_linkedin" placeholder="https://linkedin.com/company/...">
                     </div>
                 </div>
             </div>
@@ -880,11 +882,11 @@ siemens energy vs ge vernova careers, 140 clicks, 6200 impressions, 2.3% CTR, po
                 <div class="field-row">
                     <div>
                         <label>Glassdoor profile</label>
-                        <input type="url" placeholder="https://glassdoor.com/...">
+                        <input type="url" name="channel_glassdoor" placeholder="https://glassdoor.com/...">
                     </div>
                     <div>
                         <label>Indeed profile</label>
-                        <input type="url" placeholder="https://indeed.com/cmp/...">
+                        <input type="url" name="channel_indeed" placeholder="https://indeed.com/cmp/...">
                     </div>
                 </div>
             </div>
@@ -893,11 +895,11 @@ siemens energy vs ge vernova careers, 140 clicks, 6200 impressions, 2.3% CTR, po
                 <div class="field-row">
                     <div>
                         <label>Engineering / tech blog</label>
-                        <input type="url" placeholder="https://...">
+                        <input type="url" name="channel_tech_blog" placeholder="https://...">
                     </div>
                     <div>
                         <label>Employer brand social (Instagram, TikTok etc)</label>
-                        <input type="url" placeholder="https://...">
+                        <input type="url" name="channel_social" placeholder="https://...">
                     </div>
                 </div>
             </div>
@@ -906,7 +908,7 @@ siemens energy vs ge vernova careers, 140 clicks, 6200 impressions, 2.3% CTR, po
                 <label>Other employer brand content
                     <span class="hint">Anything else candidates might find — podcast appearances, press features, awards pages, YouTube channels, employee stories etc.</span>
                 </label>
-                <textarea rows="3" placeholder="e.g. 'Future Makers' campaign hub at siemens-energy.com/futuremakers, YouTube channel with employee stories, Handshake profile for university recruiting"></textarea>
+                <textarea name="channel_other" rows="3" placeholder="e.g. 'Future Makers' campaign hub at siemens-energy.com/futuremakers, YouTube channel with employee stories, Handshake profile for university recruiting"></textarea>
             </div>
 
             <div class="divider"></div>
@@ -915,7 +917,7 @@ siemens energy vs ge vernova careers, 140 clicks, 6200 impressions, 2.3% CTR, po
                 <label>Known problem sources
                     <span class="hint">Are there specific pages, threads, or sources that you know are negatively impacting your employer brand? We'll check if AI is citing them.</span>
                 </label>
-                <textarea rows="3" placeholder="e.g. Reddit r/engineering thread from 2024 about long hours at Charlotte plant, outdated Comparably reviews from pre-spinoff era that still reference Siemens AG rather than Siemens Energy"></textarea>
+                <textarea name="known_problem_sources" rows="3" placeholder="e.g. Reddit r/engineering thread from 2024 about long hours at Charlotte plant, outdated Comparably reviews from pre-spinoff era that still reference Siemens AG rather than Siemens Energy"></textarea>
             </div>
         </div>
 
@@ -931,20 +933,20 @@ siemens energy vs ge vernova careers, 140 clicks, 6200 impressions, 2.3% CTR, po
                 <div class="field-row">
                     <div>
                         <label>Reporting frequency <span class="required">*</span></label>
-                        <select>
+                        <select name="reporting_frequency" required>
                             <option value="">Select...</option>
-                            <option>Monthly</option>
-                            <option>Quarterly</option>
-                            <option>One-off audit</option>
+                            <option value="Monthly">Monthly</option>
+                            <option value="Quarterly">Quarterly</option>
+                            <option value="One-off audit">One-off audit</option>
                         </select>
                     </div>
                     <div>
                         <label>Preferred format</label>
-                        <select>
-                            <option>Interactive HTML report</option>
-                            <option>PDF report</option>
-                            <option>Slide deck (PPTX)</option>
-                            <option>Live dashboard</option>
+                        <select name="preferred_format">
+                            <option value="Interactive HTML report">Interactive HTML report</option>
+                            <option value="PDF report">PDF report</option>
+                            <option value="Slide deck (PPTX)">Slide deck (PPTX)</option>
+                            <option value="Live dashboard">Live dashboard</option>
                         </select>
                     </div>
                 </div>
@@ -954,27 +956,27 @@ siemens energy vs ge vernova careers, 140 clicks, 6200 impressions, 2.3% CTR, po
                 <label>AI platforms to monitor <span class="required">*</span></label>
                 <div class="check-grid">
                     <div class="check-item">
-                        <input type="checkbox" id="chatgpt" checked>
+                        <input type="checkbox" name="ai_platforms" id="chatgpt" value="ChatGPT" checked>
                         <label for="chatgpt">ChatGPT</label>
                     </div>
                     <div class="check-item">
-                        <input type="checkbox" id="gemini" checked>
+                        <input type="checkbox" name="ai_platforms" id="gemini" value="Google Gemini" checked>
                         <label for="gemini">Google Gemini</label>
                     </div>
                     <div class="check-item">
-                        <input type="checkbox" id="perplexity" checked>
+                        <input type="checkbox" name="ai_platforms" id="perplexity" value="Perplexity" checked>
                         <label for="perplexity">Perplexity</label>
                     </div>
                     <div class="check-item">
-                        <input type="checkbox" id="copilot">
+                        <input type="checkbox" name="ai_platforms" id="copilot" value="Microsoft Copilot">
                         <label for="copilot">Microsoft Copilot</label>
                     </div>
                     <div class="check-item">
-                        <input type="checkbox" id="aio">
+                        <input type="checkbox" name="ai_platforms" id="aio" value="Google AI Overviews">
                         <label for="aio">Google AI Overviews</label>
                     </div>
                     <div class="check-item">
-                        <input type="checkbox" id="claude">
+                        <input type="checkbox" name="ai_platforms" id="claude" value="Claude">
                         <label for="claude">Claude</label>
                     </div>
                 </div>
@@ -986,11 +988,11 @@ siemens energy vs ge vernova careers, 140 clicks, 6200 impressions, 2.3% CTR, po
                 <div class="field-row">
                     <div>
                         <label>Primary contact name</label>
-                        <input type="text" placeholder="e.g. Sarah Tabet">
+                        <input type="text" name="contact_name" placeholder="e.g. Sarah Tabet">
                     </div>
                     <div>
                         <label>Primary contact email</label>
-                        <input type="email" placeholder="e.g. sarah.tabet@siemens-energy.com">
+                        <input type="email" name="contact_email" placeholder="e.g. sarah.tabet@siemens-energy.com">
                     </div>
                 </div>
             </div>
@@ -999,11 +1001,11 @@ siemens energy vs ge vernova careers, 140 clicks, 6200 impressions, 2.3% CTR, po
                 <div class="field-row">
                     <div>
                         <label>Role / title</label>
-                        <input type="text" placeholder="e.g. Head of Employer Brand">
+                        <input type="text" name="contact_role" placeholder="e.g. Head of Employer Brand">
                     </div>
                     <div>
                         <label>Additional report recipients <span class="hint">(emails, comma-separated)</span></label>
-                        <input type="email" placeholder="e.g. ta-lead@company.com, hr-director@company.com">
+                        <input type="text" name="additional_recipients" placeholder="e.g. ta-lead@company.com, hr-director@company.com">
                     </div>
                 </div>
             </div>
@@ -1012,7 +1014,7 @@ siemens energy vs ge vernova careers, 140 clicks, 6200 impressions, 2.3% CTR, po
                 <label>Anything else we should know?
                     <span class="hint">Upcoming campaigns, rebrands, restructures, or specific concerns you want us to prioritise.</span>
                 </label>
-                <textarea rows="3" placeholder="e.g. We're launching a new EVP in Q2 2026 — would be good to have a baseline before and after. Also planning to ramp up hiring for hydrogen division, so that segment is particularly important."></textarea>
+                <textarea name="additional_notes" rows="3" placeholder="e.g. We're launching a new EVP in Q2 2026 — would be good to have a baseline before and after. Also planning to ramp up hiring for hydrogen division, so that segment is particularly important."></textarea>
             </div>
         </div>
 
@@ -1020,11 +1022,303 @@ siemens energy vs ge vernova careers, 140 clicks, 6200 impressions, 2.3% CTR, po
         <!-- SUBMIT                          -->
         <!-- ═══════════════════════════════ -->
         <div class="submit-area">
-            <div class="submit-note">Once submitted, this form is fed into our prompt generation agent. It will produce a full categorised query set for your review within 24 hours. No tracking begins until you've approved the final prompt list.</div>
-            <button class="btn-submit">Submit onboarding →</button>
+            <div class="submit-note">Once submitted, this form exports a JSON file you can commit to the repository. It will be fed into the prompt generation agent to build your employer brand tracking query set.</div>
+            <button type="submit" class="btn-submit">Export onboarding data →</button>
         </div>
 
+    </form>
     </div>
+
+    <!-- ═══════════════════════════════ -->
+    <!-- STATUS TOAST                    -->
+    <!-- ═══════════════════════════════ -->
+    <div id="toast" style="
+        display: none; position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+        background: var(--navy); color: white; padding: 14px 28px; border-radius: 10px;
+        font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 1000; transition: opacity 0.3s;
+    "></div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        const form = document.getElementById('onboarding-form');
+
+        /* ── Toast helper ── */
+        function showToast(msg, duration) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.display = 'block';
+            t.style.opacity = '1';
+            setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.style.display = 'none', 300); }, duration || 3000);
+        }
+
+        /* ════════════════════════════════════════
+           REPEATER — add / remove rows
+           ════════════════════════════════════════ */
+
+        // Row templates keyed by data-template value
+        const rowTemplates = {
+            competitor: `
+                <div class="repeater-row cols-3">
+                    <div><input type="text" name="competitor_name" placeholder="Company name"></div>
+                    <div><input type="text" name="competitor_reason" placeholder="Why they're a competitor"></div>
+                    <button type="button" class="btn-remove" title="Remove">&times;</button>
+                </div>`,
+            segment: `
+                <div class="repeater-row cols-4">
+                    <div><input type="text" name="segment_name" placeholder="Segment name"></div>
+                    <div><input type="text" name="segment_roles" placeholder="Example roles"></div>
+                    <div>
+                        <select name="segment_priority">
+                            <option>High</option>
+                            <option selected>Medium</option>
+                            <option>Low</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn-remove" title="Remove">&times;</button>
+                </div>`,
+            query_general: `
+                <div class="repeater-row cols-2">
+                    <div><input type="text" name="query_general" placeholder="Enter a general employer query"></div>
+                    <button type="button" class="btn-remove" title="Remove">&times;</button>
+                </div>`,
+            query_role: `
+                <div class="repeater-row cols-2">
+                    <div><input type="text" name="query_role" placeholder="Enter a role-specific query"></div>
+                    <button type="button" class="btn-remove" title="Remove">&times;</button>
+                </div>`,
+            query_brand: `
+                <div class="repeater-row cols-2">
+                    <div><input type="text" name="query_brand" placeholder="Enter a direct brand query"></div>
+                    <button type="button" class="btn-remove" title="Remove">&times;</button>
+                </div>`,
+            query_attribute: `
+                <div class="repeater-row cols-2">
+                    <div><input type="text" name="query_attribute" placeholder="Enter an employment attribute query"></div>
+                    <button type="button" class="btn-remove" title="Remove">&times;</button>
+                </div>`
+        };
+
+        // Event delegation for add/remove buttons
+        document.addEventListener('click', function (e) {
+            // Remove row
+            if (e.target.classList.contains('btn-remove')) {
+                const row = e.target.closest('.repeater-row');
+                const repeater = row.closest('.repeater');
+                // Keep at least one row
+                if (repeater.querySelectorAll('.repeater-row').length > 1) {
+                    row.remove();
+                } else {
+                    showToast('At least one row is required', 2000);
+                }
+                return;
+            }
+            // Add row
+            if (e.target.classList.contains('btn-add')) {
+                const templateKey = e.target.dataset.template;
+                const html = rowTemplates[templateKey];
+                if (html) {
+                    e.target.insertAdjacentHTML('beforebegin', html.trim());
+                    // Focus the first input in the new row
+                    const newRow = e.target.previousElementSibling;
+                    const firstInput = newRow.querySelector('input');
+                    if (firstInput) firstInput.focus();
+                }
+            }
+        });
+
+        /* ════════════════════════════════════════
+           VALIDATION
+           ════════════════════════════════════════ */
+
+        // Style for invalid fields
+        const invalidStyle = '2px solid var(--red)';
+
+        function clearValidation() {
+            form.querySelectorAll('[style*="border"]').forEach(el => el.style.border = '');
+            const old = form.querySelector('.validation-error');
+            if (old) old.remove();
+        }
+
+        function validate() {
+            clearValidation();
+            const missing = [];
+
+            // Simple required fields
+            form.querySelectorAll('[required]').forEach(el => {
+                if (!el.value.trim()) {
+                    el.style.border = invalidStyle;
+                    const label = el.closest('.field-group, div')?.querySelector('label');
+                    missing.push(label ? label.childNodes[0].textContent.trim() : el.name);
+                }
+            });
+
+            // At least one AI platform checked
+            const platforms = form.querySelectorAll('input[name="ai_platforms"]:checked');
+            if (platforms.length === 0) {
+                missing.push('AI platforms to monitor');
+            }
+
+            if (missing.length > 0) {
+                const msg = document.createElement('div');
+                msg.className = 'validation-error';
+                msg.style.cssText = 'background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:16px 20px;margin-bottom:20px;font-size:14px;color:#991b1b;';
+                msg.innerHTML = '<strong>Please complete the following required fields:</strong><ul style="margin:8px 0 0 18px;">' +
+                    missing.map(f => '<li>' + f + '</li>').join('') + '</ul>';
+                form.prepend(msg);
+                msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return false;
+            }
+            return true;
+        }
+
+        /* ════════════════════════════════════════
+           COLLECT FORM DATA → JSON
+           ════════════════════════════════════════ */
+
+        function val(name) { const el = form.querySelector('[name="' + name + '"]'); return el ? el.value.trim() : ''; }
+
+        function collectRepeater(repeaterName, fieldNames) {
+            const repeater = form.querySelector('[data-repeater="' + repeaterName + '"]');
+            if (!repeater) return [];
+            const rows = repeater.querySelectorAll('.repeater-row');
+            const result = [];
+            rows.forEach(row => {
+                const obj = {};
+                let hasValue = false;
+                fieldNames.forEach(name => {
+                    const el = row.querySelector('[name="' + name + '"]');
+                    if (el) {
+                        obj[name] = el.value.trim();
+                        if (obj[name]) hasValue = true;
+                    }
+                });
+                if (hasValue) result.push(obj);
+            });
+            return result;
+        }
+
+        function collectSimpleRepeater(repeaterName, fieldName) {
+            const repeater = form.querySelector('[data-repeater="' + repeaterName + '"]');
+            if (!repeater) return [];
+            const inputs = repeater.querySelectorAll('input[name="' + fieldName + '"]');
+            const result = [];
+            inputs.forEach(input => {
+                const v = input.value.trim();
+                if (v) result.push(v);
+            });
+            return result;
+        }
+
+        function collectData() {
+            const data = {
+                _meta: {
+                    form_version: '1.0',
+                    exported_at: new Date().toISOString(),
+                    source: 'Reputable AI Employer Brand Intelligence — Client Onboarding'
+                },
+
+                company: {
+                    name: val('company_name'),
+                    parent_company: val('parent_company'),
+                    industry: val('industry'),
+                    employee_count: val('employee_count'),
+                    hq_location: val('hq_location'),
+                    hiring_regions: val('hiring_regions'),
+                    careers_url: val('careers_url'),
+                    subsidiaries: val('subsidiaries')
+                },
+
+                evp: {
+                    statement: val('evp_statement'),
+                    pillars: val('evp_pillars'),
+                    messaging_gaps: val('evp_messaging_gaps'),
+                    guidelines_url: val('evp_guidelines_url')
+                },
+
+                talent_competitors: collectRepeater('competitors', ['competitor_name', 'competitor_reason']),
+
+                talent_segments: collectRepeater('segments', ['segment_name', 'segment_roles', 'segment_priority']),
+
+                search_console: {
+                    has_access: (function() {
+                        const checked = form.querySelector('input[name="gsc_access"]:checked');
+                        return checked ? checked.value : null;
+                    })(),
+                    queries: val('gsc_queries'),
+                    file_url: val('gsc_file_url'),
+                    additional_keyword_sources: val('additional_keyword_sources')
+                },
+
+                seed_queries: {
+                    general: collectSimpleRepeater('queries_general', 'query_general'),
+                    role_specific: collectSimpleRepeater('queries_role', 'query_role'),
+                    direct_brand: collectSimpleRepeater('queries_brand', 'query_brand'),
+                    employment_attributes: collectSimpleRepeater('queries_attributes', 'query_attribute')
+                },
+
+                channels: {
+                    careers_site: val('channel_careers_site'),
+                    linkedin: val('channel_linkedin'),
+                    glassdoor: val('channel_glassdoor'),
+                    indeed: val('channel_indeed'),
+                    tech_blog: val('channel_tech_blog'),
+                    social: val('channel_social'),
+                    other: val('channel_other'),
+                    known_problem_sources: val('known_problem_sources')
+                },
+
+                reporting: {
+                    frequency: val('reporting_frequency'),
+                    format: val('preferred_format'),
+                    ai_platforms: Array.from(form.querySelectorAll('input[name="ai_platforms"]:checked')).map(cb => cb.value),
+                    contact: {
+                        name: val('contact_name'),
+                        email: val('contact_email'),
+                        role: val('contact_role'),
+                        additional_recipients: val('additional_recipients')
+                    },
+                    additional_notes: val('additional_notes')
+                }
+            };
+            return data;
+        }
+
+        /* ════════════════════════════════════════
+           SUBMIT → DOWNLOAD JSON
+           ════════════════════════════════════════ */
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            if (!validate()) return;
+
+            const data = collectData();
+            const json = JSON.stringify(data, null, 2);
+
+            // Build filename from company name
+            const slug = (data.company.name || 'client')
+                .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+            const filename = slug + '_onboarding.json';
+
+            // Trigger download
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('Exported ' + filename + ' — commit this file to the repository', 5000);
+        });
+
+    })();
+    </script>
 
 </body>
 </html>
